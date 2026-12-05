@@ -178,7 +178,8 @@ Hybrid search rescued q13 (a rare phrase, "full-time equivalent employees", drow
 | False abstention | 42% | 23% |
 | Latency median / p95 | 7.9 s / 14.2 s | 9.4 s / 13.6 s |
 | Reference coverage, Claude-graded (blind) | 0.43 | **0.66** |
-| Reference coverage, Qwen-judged | 0.29 | TBD (grading resumes after the judge's daily limit) |
+| Reference coverage, Qwen-judged (paired: the 14 questions graded in both runs) | 0.37 | 0.55 |
+| Reference coverage, Claude-graded (same 14 questions) | 0.58 | 0.76 |
 
 Remaining misses: q07 (routing), q14 and q29 (mixed-topic chunks).
 
@@ -205,7 +206,7 @@ Still 0 in both: q07 (routing), q12 (right chunk, still abstains: generation), q
 | q11 | faithfulness | 0.25 | every claim supported | no (too strict) |
 | q06 | faithfulness | 0.17 | ~0.67; one real distortion | no (too strict, but flagged a real error) |
 
-The deterministic metrics are the primary evidence; LLM-judged scores are strict lower bounds, useful for finding problems to inspect. On the same E0 answers, Qwen gave 0.29 coverage and Claude 0.43.
+On the 14 questions graded by both judges, Qwen measured E0 -> E5 as 0.37 -> 0.55 (+0.18) and Claude as 0.58 -> 0.76 (+0.19): different strictness, the same improvement. The deterministic metrics are the primary evidence; LLM-judged scores are strict lower bounds, useful for finding problems to inspect. On the same E0 answers, Qwen gave 0.29 coverage and Claude 0.43.
 
 **A real faithfulness error found this way (q06):** the answer turned "a reversal on appeal could result in remedies initially proposed by the DOJ" into "the DOJ is seeking remedies". The chunk describing the current court order (0237) was not retrieved, so a retrieval gap became a faithfulness error.
 
