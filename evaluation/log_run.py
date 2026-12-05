@@ -65,6 +65,13 @@ def main() -> None:
             metrics.update(json.loads(f.read_text(encoding="utf-8"))["metrics"])
     metrics.update(judge_metrics(args.run_dir))
 
+    # Claude's blind coverage grades, if this run was part of the A/B grading
+    claude = Path("evaluation/results/claude_grading.json")
+    if claude.exists():
+        means = json.loads(claude.read_text(encoding="utf-8"))["means"]
+        if args.run_dir.name in means:
+            metrics["reference_coverage_claude"] = means[args.run_dir.name]
+
     params = dict(p.split("=", 1) for p in args.param)
     params["golden_set_sha256"] = hashlib.sha256(GOLDEN_FILE.read_bytes()).hexdigest()[:12]
 
