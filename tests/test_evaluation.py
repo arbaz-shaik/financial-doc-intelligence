@@ -44,3 +44,7 @@ def test_agent_state_keeps_errors():
     from src.agent.state import AgentState
 
     assert "error" in AgentState.__annotations__
+
+def test_stage_not_graded_is_never_ok():
+    # A missing judge score means "no measurement", not success
+    assert stage(_golden(), _answer(), cov=None) == "not graded"
