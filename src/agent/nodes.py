@@ -61,7 +61,9 @@ def router(state: AgentState) -> dict:
 
         # 1. Call LLM
         response = get_llm().generate(
-            system_prompt=system_prompt, user_prompt=user_prompt
+            system_prompt=system_prompt,
+            user_prompt=user_prompt,
+            temp=settings.router_temperature,
         )
 
         # 2. Normalize output
