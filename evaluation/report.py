@@ -43,7 +43,9 @@ def stage(g: dict, a: dict, cov) -> str:
         return "retrieval"
     if abstained(a["answer"]):
         return "abstained"
-    if cov is not None and cov < 1.0:
+    if cov is None:
+        return "not graded"
+    if cov < 1.0:
         return "incomplete"
     return "ok"
 
@@ -81,7 +83,7 @@ def main() -> None:
         )
 
     print("\nOutcome by stage:")
-    for s in ("routing", "retrieval", "abstained", "incomplete", "ok"):
+    for s in ("routing", "retrieval", "abstained", "incomplete", "not graded", "ok"):
         ids = [x["id"] for x in rows if x["stage"] == s]
         print(f"  {s:<11} {len(ids):>2}  {ids}")
 
