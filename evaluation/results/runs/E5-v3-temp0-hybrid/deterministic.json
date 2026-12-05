@@ -1,0 +1,64 @@
+{
+  "n": 30,
+  "metrics": {
+    "routing_accuracy": 0.8666666666666667,
+    "e2e_hit_at_5": 0.8636363636363636,
+    "abstention_rate_unanswerable": 1.0,
+    "false_abstention_rate": 0.23076923076923078,
+    "latency_median_s": 9.399999999999999,
+    "latency_p95_s": 13.56
+  },
+  "routing_by_type": {
+    "sec": [
+      17,
+      18
+    ],
+    "news": [
+      4,
+      4
+    ],
+    "general": [
+      4,
+      4
+    ],
+    "unanswerable": [
+      1,
+      4
+    ]
+  },
+  "misroutes": [
+    {
+      "id": "q05",
+      "expected": "sec",
+      "actual": "news"
+    },
+    {
+      "id": "q07",
+      "expected": "sec",
+      "actual": "news"
+    },
+    {
+      "id": "q20",
+      "expected": "sec",
+      "actual": "news"
+    },
+    {
+      "id": "q21",
+      "expected": "sec",
+      "actual": "news"
+    }
+  ],
+  "e2e_misses": [
+    "q07",
+    "q14",
+    "q29"
+  ],
+  "false_abstentions": [
+    "q07",
+    "q12",
+    "q14",
+    "q16",
+    "q17",
+    "q29"
+  ]
+}

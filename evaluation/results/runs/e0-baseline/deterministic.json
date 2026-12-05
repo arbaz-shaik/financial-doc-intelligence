@@ -1,0 +1,111 @@
+{
+  "n": 30,
+  "metrics": {
+    "routing_accuracy": 0.6333333333333333,
+    "e2e_hit_at_5": 0.5454545454545454,
+    "abstention_rate_unanswerable": 1.0,
+    "false_abstention_rate": 0.4230769230769231,
+    "latency_median_s": 7.944999999999999,
+    "latency_p95_s": 14.21
+  },
+  "routing_by_type": {
+    "sec": [
+      12,
+      18
+    ],
+    "news": [
+      3,
+      4
+    ],
+    "general": [
+      1,
+      4
+    ],
+    "unanswerable": [
+      3,
+      4
+    ]
+  },
+  "misroutes": [
+    {
+      "id": "q03",
+      "expected": "sec",
+      "actual": "news"
+    },
+    {
+      "id": "q04",
+      "expected": "general",
+      "actual": "sec"
+    },
+    {
+      "id": "q06",
+      "expected": "sec",
+      "actual": "news"
+    },
+    {
+      "id": "q07",
+      "expected": "sec",
+      "actual": "news"
+    },
+    {
+      "id": "q11",
+      "expected": "sec",
+      "actual": "general"
+    },
+    {
+      "id": "q12",
+      "expected": "sec",
+      "actual": "news"
+    },
+    {
+      "id": "q16",
+      "expected": "general",
+      "actual": "sec"
+    },
+    {
+      "id": "q17",
+      "expected": "general",
+      "actual": "sec"
+    },
+    {
+      "id": "q21",
+      "expected": "sec",
+      "actual": "general"
+    },
+    {
+      "id": "q25",
+      "expected": "news",
+      "actual": "sec"
+    },
+    {
+      "id": "q26",
+      "expected": "sec",
+      "actual": "news"
+    }
+  ],
+  "e2e_misses": [
+    "q03",
+    "q06",
+    "q07",
+    "q12",
+    "q13",
+    "q14",
+    "q25",
+    "q26",
+    "q28",
+    "q29"
+  ],
+  "false_abstentions": [
+    "q03",
+    "q06",
+    "q07",
+    "q12",
+    "q13",
+    "q16",
+    "q17",
+    "q25",
+    "q26",
+    "q28",
+    "q29"
+  ]
+}

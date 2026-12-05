@@ -37,12 +37,12 @@ def main() -> None:
         rows.append({"id": q, "reference": g["reference_answer"], "answer_A": pair[0][1],
                      "answer_B": pair[1][1], "key_facts": "", "cov_A": "", "cov_B": ""})
 
-    with open("evaluation/human_grading.csv", "w", newline="", encoding="utf-8-sig") as f:
+    with open("evaluation/blind_grading.csv", "w", newline="", encoding="utf-8-sig") as f:
         writer = csv.DictWriter(f, fieldnames=rows[0].keys())
         writer.writeheader()
         writer.writerows(rows)
-    Path("evaluation/human_grading_key.json").write_text(json.dumps(key, indent=1), encoding="utf-8")
-    print(f"{len(rows)} questions written to evaluation/human_grading.csv (key saved separately; don't open it yet)")
+    Path("evaluation/blind_grading_key.json").write_text(json.dumps(key, indent=1), encoding="utf-8")
+    print(f"{len(rows)} questions written to evaluation/blind_grading.csv (key saved separately; don't open it yet)")
 
 
 if __name__ == "__main__":

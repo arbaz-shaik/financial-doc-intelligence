@@ -8,7 +8,7 @@ import sys
 
 
 def main() -> None:
-    rows = list(csv.DictReader(open("evaluation/human_grading.csv", encoding="utf-8-sig")))
+    rows = list(csv.DictReader(open("evaluation/blind_grading.csv", encoding="utf-8-sig")))
     start, end = int(sys.argv[1]), int(sys.argv[2])
     for r in rows[start:end]:
         print(f"### {r['id']}")

@@ -29,7 +29,7 @@ FLAGS = {
 
 
 def main() -> None:
-    key = json.loads(Path("evaluation/human_grading_key.json").read_text(encoding="utf-8"))
+    key = json.loads(Path("evaluation/blind_grading_key.json").read_text(encoding="utf-8"))
     per_run: dict[str, dict[str, float]] = {}
     for q, (cov_a, cov_b, _) in GRADES.items():
         per_run.setdefault(key[q]["A"], {})[q] = cov_a
