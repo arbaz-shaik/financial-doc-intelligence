@@ -16,3 +16,4 @@ class AgentState(TypedDict):
     chat_history: list[dict]
 
 
+    error: NotRequired[str | None]
