@@ -1,0 +1,106 @@
+{
+ "q01": {
+  "A": "E5-v3-temp0-hybrid",
+  "B": "E0-baseline"
+ },
+ "q02": {
+  "A": "E5-v3-temp0-hybrid",
+  "B": "E0-baseline"
+ },
+ "q03": {
+  "A": "E0-baseline",
+  "B": "E5-v3-temp0-hybrid"
+ },
+ "q04": {
+  "A": "E5-v3-temp0-hybrid",
+  "B": "E0-baseline"
+ },
+ "q06": {
+  "A": "E5-v3-temp0-hybrid",
+  "B": "E0-baseline"
+ },
+ "q07": {
+  "A": "E5-v3-temp0-hybrid",
+  "B": "E0-baseline"
+ },
+ "q08": {
+  "A": "E5-v3-temp0-hybrid",
+  "B": "E0-baseline"
+ },
+ "q09": {
+  "A": "E5-v3-temp0-hybrid",
+  "B": "E0-baseline"
+ },
+ "q10": {
+  "A": "E0-baseline",
+  "B": "E5-v3-temp0-hybrid"
+ },
+ "q11": {
+  "A": "E5-v3-temp0-hybrid",
+  "B": "E0-baseline"
+ },
+ "q12": {
+  "A": "E5-v3-temp0-hybrid",
+  "B": "E0-baseline"
+ },
+ "q13": {
+  "A": "E5-v3-temp0-hybrid",
+  "B": "E0-baseline"
+ },
+ "q14": {
+  "A": "E5-v3-temp0-hybrid",
+  "B": "E0-baseline"
+ },
+ "q15": {
+  "A": "E5-v3-temp0-hybrid",
+  "B": "E0-baseline"
+ },
+ "q16": {
+  "A": "E5-v3-temp0-hybrid",
+  "B": "E0-baseline"
+ },
+ "q17": {
+  "A": "E5-v3-temp0-hybrid",
+  "B": "E0-baseline"
+ },
+ "q18": {
+  "A": "E0-baseline",
+  "B": "E5-v3-temp0-hybrid"
+ },
+ "q22": {
+  "A": "E5-v3-temp0-hybrid",
+  "B": "E0-baseline"
+ },
+ "q23": {
+  "A": "E0-baseline",
+  "B": "E5-v3-temp0-hybrid"
+ },
+ "q24": {
+  "A": "E0-baseline",
+  "B": "E5-v3-temp0-hybrid"
+ },
+ "q25": {
+  "A": "E5-v3-temp0-hybrid",
+  "B": "E0-baseline"
+ },
+ "q26": {
+  "A": "E5-v3-temp0-hybrid",
+  "B": "E0-baseline"
+ },
+ "q27": {
+  "A": "E0-baseline",
+  "B": "E5-v3-temp0-hybrid"
+ },
+ "q28": {
+  "A": "E0-baseline",
+  "B": "E5-v3-temp0-hybrid"
+ },
+ "q29": {
+  "A": "E0-baseline",
+  "B": "E5-v3-temp0-hybrid"
+ },
+ "q30": {
+  "A": "E5-v3-temp0-hybrid",
+  "B": "E0-baseline"
+ }
+}
