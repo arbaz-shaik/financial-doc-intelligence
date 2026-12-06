@@ -1,0 +1,72 @@
+{
+  "grader": "Claude (Anthropic), blind A/B, core facts only; q06/q11 not fully blind",
+  "coverage": {
+    "E5-v3-temp0-hybrid": {
+      "q01": 0.5,
+      "q02": 1.0,
+      "q03": 1.0,
+      "q04": 1.0,
+      "q06": 0.6,
+      "q07": 0.0,
+      "q08": 1.0,
+      "q09": 1.0,
+      "q10": 1.0,
+      "q11": 1.0,
+      "q12": 0.0,
+      "q13": 1.0,
+      "q14": 0.0,
+      "q15": 0.6,
+      "q16": 0.0,
+      "q17": 0.0,
+      "q18": 0.67,
+      "q22": 0.5,
+      "q23": 1.0,
+      "q24": 1.0,
+      "q25": 1.0,
+      "q26": 1.0,
+      "q27": 1.0,
+      "q28": 1.0,
+      "q29": 0.0,
+      "q30": 0.25
+    },
+    "E0-baseline": {
+      "q01": 0.5,
+      "q02": 0.8,
+      "q03": 0.0,
+      "q04": 1.0,
+      "q06": 0.0,
+      "q07": 0.0,
+      "q08": 1.0,
+      "q09": 1.0,
+      "q10": 1.0,
+      "q11": 1.0,
+      "q12": 0.0,
+      "q13": 0.0,
+      "q14": 0.2,
+      "q15": 0.6,
+      "q16": 0.0,
+      "q17": 0.0,
+      "q18": 0.33,
+      "q22": 0.5,
+      "q23": 1.0,
+      "q24": 1.0,
+      "q25": 0.0,
+      "q26": 0.0,
+      "q27": 1.0,
+      "q28": 0.0,
+      "q29": 0.0,
+      "q30": 0.25
+    }
+  },
+  "means": {
+    "E5-v3-temp0-hybrid": 0.6584615384615384,
+    "E0-baseline": 0.43
+  },
+  "flags": {
+    "q06": "distortion: conditional appeal remedy stated as 'the DOJ is seeking' (in the answer graded 0.6)",
+    "q10": "committee named 'Audit Committee', filing says 'Audit and Finance Committee' (both answers)",
+    "q14": "repurchase figures read from flattened tables look wrong: '401 thousand shares', '$221 million'",
+    "q22": "both answers found a second article ($5T) missing from the golden set's expected chunks",
+    "q24": "both answers invent a conflict ('this year' vs 2026; articles are from 2026)"
+  }
+}

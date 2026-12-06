@@ -1,0 +1,26 @@
+{"id": "q01", "type": "sec", "faithfulness": {"value": 1.0, "error": null}, "reference_coverage": {"value": 0.5, "error": null}}
+{"id": "q02", "type": "sec", "faithfulness": {"value": null, "error": "judge_output_limit"}, "reference_coverage": {"value": 1.0, "error": null}}
+{"id": "q03", "type": "sec", "faithfulness": {"value": null, "error": "judge_output_limit"}, "reference_coverage": {"value": 1.0, "error": null}}
+{"id": "q04", "type": "general", "faithfulness": {"value": null, "error": "judge_output_limit"}, "reference_coverage": {"value": 0.5, "error": null}}
+{"id": "q06", "type": "sec", "faithfulness": {"value": 0.16666666666666666, "error": null}, "reference_coverage": {"value": 0.33, "error": null}}
+{"id": "q07", "type": "sec", "faithfulness": {"value": 1.0, "error": null}, "reference_coverage": {"value": 0.0, "error": null}}
+{"id": "q08", "type": "sec", "faithfulness": {"value": null, "error": "judge_output_limit"}, "reference_coverage": {"value": 1.0, "error": null}}
+{"id": "q09", "type": "sec", "faithfulness": {"value": 1.0, "error": null}, "reference_coverage": {"value": 1.0, "error": null}}
+{"id": "q10", "type": "sec", "faithfulness": {"value": 1.0, "error": null}, "reference_coverage": {"value": 0.0, "error": null}}
+{"id": "q11", "type": "sec", "faithfulness": {"value": 0.25, "error": null}, "reference_coverage": {"value": 1.0, "error": null}}
+{"id": "q12", "type": "sec", "faithfulness": {"value": 0.0, "error": null}, "reference_coverage": {"value": 0.0, "error": null}}
+{"id": "q13", "type": "sec", "faithfulness": {"value": 1.0, "error": null}, "reference_coverage": {"value": 1.0, "error": null}}
+{"id": "q14", "type": "sec", "faithfulness": {"value": 1.0, "error": null}, "reference_coverage": {"value": 0.0, "error": null}}
+{"id": "q15", "type": "sec", "faithfulness": {"value": null, "error": "judge_output_limit"}, "reference_coverage": {"value": 0.4, "error": null}}
+{"id": "q16", "type": "general", "faithfulness": {"value": null, "error": "RuntimeError: Daily rate limit reached: resume tomorrow"}, "reference_coverage": {"value": null, "error": "RuntimeError: Daily rate limit reached: resume tomorrow"}}
+{"id": "q17", "type": "general", "faithfulness": {"value": null, "error": "RuntimeError: Daily rate limit reached: resume tomorrow"}, "reference_coverage": {"value": null, "error": "RuntimeError: Daily rate limit reached: resume tomorrow"}}
+{"id": "q18", "type": "general", "faithfulness": {"value": null, "error": "RuntimeError: Daily rate limit reached: resume tomorrow"}, "reference_coverage": {"value": null, "error": "RuntimeError: Daily rate limit reached: resume tomorrow"}}
+{"id": "q22", "type": "news", "faithfulness": {"value": null, "error": "RuntimeError: Daily rate limit reached: resume tomorrow"}, "reference_coverage": {"value": null, "error": "RuntimeError: Daily rate limit reached: resume tomorrow"}}
+{"id": "q23", "type": "news", "faithfulness": {"value": null, "error": "RuntimeError: Daily rate limit reached: resume tomorrow"}, "reference_coverage": {"value": null, "error": "RuntimeError: Daily rate limit reached: resume tomorrow"}}
+{"id": "q24", "type": "news", "faithfulness": {"value": null, "error": "RuntimeError: Daily rate limit reached: resume tomorrow"}, "reference_coverage": {"value": null, "error": "RuntimeError: Daily rate limit reached: resume tomorrow"}}
+{"id": "q25", "type": "news", "faithfulness": {"value": null, "error": "RuntimeError: Daily rate limit reached: resume tomorrow"}, "reference_coverage": {"value": null, "error": "RuntimeError: Daily rate limit reached: resume tomorrow"}}
+{"id": "q26", "type": "sec", "faithfulness": {"value": null, "error": "RuntimeError: Daily rate limit reached: resume tomorrow"}, "reference_coverage": {"value": null, "error": "RuntimeError: Daily rate limit reached: resume tomorrow"}}
+{"id": "q27", "type": "sec", "faithfulness": {"value": null, "error": "RuntimeError: Daily rate limit reached: resume tomorrow"}, "reference_coverage": {"value": null, "error": "RuntimeError: Daily rate limit reached: resume tomorrow"}}
+{"id": "q28", "type": "sec", "faithfulness": {"value": null, "error": "RuntimeError: Daily rate limit reached: resume tomorrow"}, "reference_coverage": {"value": null, "error": "RuntimeError: Daily rate limit reached: resume tomorrow"}}
+{"id": "q29", "type": "sec", "faithfulness": {"value": null, "error": "RuntimeError: Daily rate limit reached: resume tomorrow"}, "reference_coverage": {"value": null, "error": "RuntimeError: Daily rate limit reached: resume tomorrow"}}
+{"id": "q30", "type": "sec", "faithfulness": {"value": null, "error": "RuntimeError: Daily rate limit reached: resume tomorrow"}, "reference_coverage": {"value": null, "error": "RuntimeError: Daily rate limit reached: resume tomorrow"}}

@@ -16,11 +16,13 @@ import json
 import statistics
 from pathlib import Path
 
+from evaluation.paths import GOLDEN_FILE, RUN_DIR
+
 from evaluation.score_deterministic import abstained
 
-GOLDEN = Path("evaluation/golden_set.jsonl")
-ANSWERS = Path("evaluation/results/answers.jsonl")
-RAGAS = Path("evaluation/results/ragas_scores.jsonl")
+GOLDEN = GOLDEN_FILE
+ANSWERS = RUN_DIR / "answers.jsonl"
+RAGAS = RUN_DIR / "ragas_scores.jsonl"
 
 
 def load(path: Path) -> dict[str, dict]:
@@ -41,7 +43,9 @@ def stage(g: dict, a: dict, cov) -> str:
         return "retrieval"
     if abstained(a["answer"]):
         return "abstained"
-    if cov is not None and cov < 1.0:
+    if cov is None:
+        return "not graded"
+    if cov < 1.0:
         return "incomplete"
     return "ok"
 
@@ -79,7 +83,7 @@ def main() -> None:
         )
 
     print("\nOutcome by stage:")
-    for s in ("routing", "retrieval", "abstained", "incomplete", "ok"):
+    for s in ("routing", "retrieval", "abstained", "incomplete", "not graded", "ok"):
         ids = [x["id"] for x in rows if x["stage"] == s]
         print(f"  {s:<11} {len(ids):>2}  {ids}")
 

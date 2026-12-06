@@ -38,4 +38,13 @@ def test_stage_retrieval_when_route_right_but_chunk_missing():
 def test_stage_incomplete_and_ok():
     assert stage(_golden(), _answer(), cov=0.5) == "incomplete"
     assert stage(_golden(), _answer(), cov=1.0) == "ok"
-    
+
+def test_agent_state_keeps_errors():
+    # LangGraph drops undeclared keys: without this field, node errors silently vanish
+    from src.agent.state import AgentState
+
+    assert "error" in AgentState.__annotations__
+
+def test_stage_not_graded_is_never_ok():
+    # A missing judge score means "no measurement", not success
+    assert stage(_golden(), _answer(), cov=None) == "not graded"

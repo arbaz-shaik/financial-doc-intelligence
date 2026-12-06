@@ -30,15 +30,17 @@ import sys
 import time
 from pathlib import Path
 
+from evaluation.paths import GOLDEN_FILE, RUN_DIR
+
 from dotenv import load_dotenv
 from openai import OpenAI
 from ragas.llms import llm_factory
 from ragas.metrics.collections import FactualCorrectness, Faithfulness
 
 JUDGE = "qwen/qwen3.8-27b"
-GOLDEN = Path("evaluation/golden_set.jsonl")
-ANSWERS = Path("evaluation/results/answers.jsonl")
-OUT = Path("evaluation/results/ragas_scores.jsonl")
+GOLDEN = GOLDEN_FILE
+ANSWERS = RUN_DIR / "answers.jsonl"
+OUT = RUN_DIR / "ragas_scores.jsonl"
 METRICS = ("faithfulness", "reference_coverage")
 
 
@@ -181,6 +183,14 @@ def main() -> None:
 
     print(f"\nSaved {len(done)} graded questions to {OUT}")
     summarise(done)
+
+    unfinished = [
+        q for q, r in done.items() if not all(finished(r[m]["error"]) for m in METRICS)
+    ]
+    if unfinished:
+        sys.exit(
+            f"\nGrading incomplete: {len(unfinished)} questions need re-grading {unfinished}. Re-run later."
+        )
 
 
 if __name__ == "__main__":
