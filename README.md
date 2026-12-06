@@ -14,7 +14,7 @@ Built as a portfolio project over a phased plan, targeting MLOps, DevOps and App
 
 | What | Result |
 |------|--------|
-| **Evaluation and experiments** | 30-question golden set plus a 10-question holdout written before tuning; every run tracked in **MLflow**. Router prompt v3 at temperature 0 lifted answerable routing from 62% to 96% (decided by rules fixed before each run, after measuring run-to-run noise); hybrid search (vector + BM25, RRF) lifted retrieval MRR from 0.63 to 0.85. End-to-end hit@5 rose from 55% to 86%, and **held at 86% on the unseen holdout**. Two independent LLM judges measured the same answer-quality gain (+0.18 / +0.19). |
+| **Evaluation and experiments** | 30-question golden set plus a 10-question holdout written before tuning; every run tracked in **MLflow**. Router prompt v3 at temperature 0 lifted answerable routing from 60% to 96% (decided by rules fixed before each run, after measuring run-to-run noise); hybrid search (vector + BM25, RRF) lifted retrieval MRR from 0.63 to 0.85. End-to-end hit@5 rose from 55% to 86%, and **held at 86% on the unseen holdout**. Two independent LLM judges measured the same answer-quality gain (+0.18 / +0.19). |
 | **Infrastructure as code** | All AWS resources in Terraform, split into a long-lived **foundation** stack (S3, ECR, IAM: 9 existing resources imported with zero drift) and a short-lived **service** stack (ECS Express) created for demos and destroyed after. `prevent_destroy` on data; secrets never enter state. |
 | **Continuous delivery, no stored keys** | Every merge to `main` builds and pushes an image tagged with the commit SHA. GitHub Actions assumes an AWS role through **OIDC**, trusted only for this repository's `main` branch (pinned to GitHub's numeric owner and repo IDs). GitHub holds **no AWS secrets**. |
 | **Monitoring** | Prometheus metrics (HTTP plus AI-specific: queries by route, LLM latency and failures, index state) and a Grafana dashboard provisioned as code. Found a misleading p95 of exactly 1 s caused by default histogram buckets; the real p95 was 7–9.5 s, dominated by 3 LLM calls per question. |
@@ -217,7 +217,7 @@ Every evaluation run is logged to MLflow (`docker compose up -d mlflow`, http://
 | Run | Change | Result |
 |---|---|---|
 | E0 | Baseline: router v1, temperature 0.1, vector retrieval | routing 62% (60-63% over 3 repeats), end-to-end hit@5 55% |
-| E1-E2 | Router prompts v2, v3: route by where the answer lives; legal/regulatory matters are disclosed; filing period from settings | answerable routing 62% -> 95% |
+| E1-E2 | Router prompts v2, v3: route by where the answer lives; legal/regulatory matters are disclosed; filing period from settings | answerable routing 60% -> 95% |
 | E3 | Router temperature 0 | answerable routing 96%, identical across repeats |
 | E4 | Hybrid retrieval (vector + BM25, Reciprocal Rank Fusion) | hit@1 50% -> 82%, MRR 0.63 -> 0.85 |
 | E5 | All of the above, end to end | end-to-end hit@5 **86%**, false abstention 42% -> 23% |
