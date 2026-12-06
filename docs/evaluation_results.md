@@ -212,7 +212,22 @@ On the 14 questions graded by both judges, Qwen measured E0 -> E5 as 0.37 -> 0.5
 
 ## Holdout (generalisation check)
 
-TBD: E0 configuration vs E5 configuration on the 10 holdout questions.
+The 10 holdout questions were written and committed before any tuning, then run once on the baseline (H0) and final (H5) configurations.
+
+| Metric | Holdout: baseline (H0) | Holdout: final (H5) | Golden set: final (E5) |
+|---|---|---|---|
+| Routing accuracy | 30% | **90%** (answerable: 9/9) | 87% |
+| End-to-end hit@5 | 43% | **86%** (6/7) | 86% |
+| Retrieval hit@5 (perfect routing) | 57% | 86% | 91% |
+| Abstention on unanswerable | 100% | 100% | 100% |
+| False abstention | 56% | 33% | 23% |
+| Latency median / p95 | 2.3 s / 7.0 s | 3.5 s / 14.1 s | 9.4 s / 13.6 s |
+
+**The gains generalise.** End-to-end hit@5 is 86% on both sets. The baseline misroutes exactly the patterns the holdout was written to test (h01 EU investigation, h02 court ruling, h04 product launches -> news; h03, h05 -> general; definitions h08, h09 -> sec); router v3 routes all nine answerable questions correctly, with principles written without seeing them. Its only misroute is h10, an unanswerable dividend forecast sent to news, which still abstained.
+
+Hybrid retrieval rescued h01 and h05. The remaining miss (h04, rank 9) is a product list in a chunk shared with fiscal-period text: the same mixed-topic failure as q14 and q29. The remaining false abstentions are h04 (retrieval) and the definitions h08 and h09 (the documents-only generator), mirroring q16 and q17.
+
+Caveats: 10 questions and one run per configuration, so this is a consistency check rather than a precise estimate (one question moves end-to-end hit@5 by 14 points). Latency rose on the holdout partly because the baseline abstained on 5 of 9 answerable questions, and abstaining is fast; on the 30-question golden set, p95 was essentially unchanged (14.2 s -> 13.6 s).
 
 ## Evaluation hardening
 

@@ -1,0 +1,25 @@
+{
+  "n": 7,
+  "retrieval_mode": "vector",
+  "metrics": {
+    "retrieval_hit_at_1": 0.42857142857142855,
+    "retrieval_hit_at_3": 0.5714285714285714,
+    "retrieval_hit_at_5": 0.5714285714285714,
+    "retrieval_hit_at_10": 0.7142857142857143,
+    "retrieval_mrr_at_10": 0.5
+  },
+  "misses_top5": [
+    {
+      "id": "h01",
+      "rank": null
+    },
+    {
+      "id": "h04",
+      "rank": null
+    },
+    {
+      "id": "h05",
+      "rank": 6
+    }
+  ]
+}

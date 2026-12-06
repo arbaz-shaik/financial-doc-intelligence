@@ -14,7 +14,7 @@ Built as a portfolio project over a phased plan, targeting MLOps, DevOps and App
 
 | What | Result |
 |------|--------|
-| **Evaluation** | 30-question golden set with a validator; deterministic checks (retrieval hit@5 82%, routing 57%, end-to-end hit@5 50%) and LLM-judged scores with an independent judge. Every failure traced to a pipeline stage: routing is the largest. Found that RAGAS's "recall" mixes answer and reference claims, and replaced it with a reference-coverage metric validated by known-answer tests. |
+| **Evaluation and experiments** | 30-question golden set plus a 10-question holdout written before tuning; every run tracked in **MLflow**. Router prompt v3 at temperature 0 lifted answerable routing from 60% to 96% (decided by rules fixed before each run, after measuring run-to-run noise); hybrid search (vector + BM25, RRF) lifted retrieval MRR from 0.63 to 0.85. End-to-end hit@5 rose from 55% to 86%, and **held at 86% on the unseen holdout**. Two independent LLM judges measured the same answer-quality gain (+0.18 / +0.19). |
 | **Infrastructure as code** | All AWS resources in Terraform, split into a long-lived **foundation** stack (S3, ECR, IAM: 9 existing resources imported with zero drift) and a short-lived **service** stack (ECS Express) created for demos and destroyed after. `prevent_destroy` on data; secrets never enter state. |
 | **Continuous delivery, no stored keys** | Every merge to `main` builds and pushes an image tagged with the commit SHA. GitHub Actions assumes an AWS role through **OIDC**, trusted only for this repository's `main` branch (pinned to GitHub's numeric owner and repo IDs). GitHub holds **no AWS secrets**. |
 | **Monitoring** | Prometheus metrics (HTTP plus AI-specific: queries by route, LLM latency and failures, index state) and a Grafana dashboard provisioned as code. Found a misleading p95 of exactly 1 s caused by default histogram buckets; the real p95 was 7–9.5 s, dominated by 3 LLM calls per question. |
@@ -109,7 +109,7 @@ The API waits for ChromaDB to pass a healthcheck (`depends_on: condition: servic
 ```mermaid
 flowchart TD
     start([START]) --> router["Router<br/>LLM classifies: sec / news / general"]
-    router -->|"sec / news / general"| retrieve["Retrieve<br/>embed → ChromaDB search with source filter → LLM rerank"]
+    router -->|"sec / news / general"| retrieve["Retrieve<br/>hybrid search (vector + BM25, RRF) with source filter → LLM rerank"]
     retrieve --> generate["Generate<br/>context + chat history → cited answer"]
     generate -->|"llm_failure"| finish([END])
     generate -->|"ok"| flagger["Risk flagger<br/>compliance keywords"]
@@ -196,7 +196,7 @@ The service stack reads the foundation's outputs with `terraform_remote_state`. 
 
 A hand-written 30-question golden set (18 SEC, 4 news, 4 general and 4 unanswerable questions) measures each pipeline stage separately. Expected chunks were found by searching the raw text, never by copying what the system retrieved, and a validator checks every evidence quote verbatim. `make eval` runs every free, deterministic check; LLM-judged scores run in an isolated environment, because RAGAS's dependencies would otherwise change the app's.
 
-| Metric | Baseline |
+| Metric | Baseline (Block 6.1) |
 |---|---|
 | Retrieval hit@5 (perfect routing) | 82% |
 | Routing accuracy | 57% |
@@ -210,6 +210,22 @@ A hand-written 30-question golden set (18 SEC, 4 news, 4 general and 4 unanswera
 
 Details, worst five failures and hypotheses for the next iteration: [`docs/evaluation_results.md`](docs/evaluation_results.md). Method and metric definitions: [`evaluation/README.md`](evaluation/README.md).
 
+### Experiments (Block 6.2, tracked in MLflow)
+
+Every evaluation run is logged to MLflow (`docker compose up -d mlflow`, http://localhost:5001, experiment `findoc-rag-eval`) with its parameters, metrics, git commit, a fingerprint of the question set, and its raw result files. One variable changed per run, and each adoption decision used a rule fixed before the run.
+
+| Run | Change | Result |
+|---|---|---|
+| E0 | Baseline: router v1, temperature 0.1, vector retrieval | routing 62% (60-63% over 3 repeats), end-to-end hit@5 55% |
+| E1-E2 | Router prompts v2, v3: route by where the answer lives; legal/regulatory matters are disclosed; filing period from settings | answerable routing 60% -> 95% |
+| E3 | Router temperature 0 | answerable routing 96%, identical across repeats |
+| E4 | Hybrid retrieval (vector + BM25, Reciprocal Rank Fusion) | hit@1 50% -> 82%, MRR 0.63 -> 0.85 |
+| E5 | All of the above, end to end | end-to-end hit@5 **86%**, false abstention 42% -> 23% |
+| Holdout | 10 unseen questions, baseline vs final | end-to-end hit@5 43% -> **86%**, routing 30% -> 90% |
+
+![MLflow run comparison](docs/screenshots/mlflow-compare.png)
+
+The winning configuration is now the default. To reproduce the baseline, set `ROUTER_PROMPT_VERSION=v1`, `ROUTER_TEMPERATURE=0.1` and `RETRIEVAL_MODE=vector`.
 ---
 
 ## Cost control
@@ -240,7 +256,8 @@ Details, worst five failures and hypotheses for the next iteration: [`docs/evalu
 |   | ↳ Continuous delivery: OIDC image push to ECR on merge | ✅ |
 | 6 | Evaluation and ML | 🟡 In progress |
 |   | ↳ Golden set, deterministic checks, RAGAS baseline | ✅ |
-|   | ↳ Experiments (MLflow), traditional ML model | ⏳ |
+|   | ↳ Tracked experiments (MLflow): router v3, hybrid retrieval, holdout check | ✅ |
+|   | ↳ Traditional ML model | ⏳ |
 | 7 | DevOps platform: Kubernetes (kind), Helm, Argo CD, DevSecOps, autoscaling, Ansible | ⏳ |
 | 8 | Polish: answer quality, retrieval, documentation | ⏳ |
 
@@ -259,7 +276,7 @@ cd financial-doc-intelligence
 # 1. Configure secrets: copy the template, then add your keys
 cp .env.example .env
 
-# 2. Start the stack (API, ChromaDB, Prometheus, Grafana) in the background
+# 2. Start the stack (API, ChromaDB, Prometheus, Grafana, MLflow) in the background
 make docker-up
 ```
 
@@ -267,6 +284,7 @@ make docker-up
 - ChromaDB: http://localhost:8001
 - Prometheus: http://localhost:9091
 - Grafana: http://localhost:3001 (dashboard **Findoc → Findoc API**)
+- MLflow: http://localhost:5001 (experiment **findoc-rag-eval**)
 
 **Load documents into the ChromaDB container.** This runs from your laptop, against the exposed port:
 
@@ -330,6 +348,12 @@ All settings are read by Pydantic `Settings` (`src/config.py`) from environment 
 | `S3_PREFIX` | | `chunks` | Key prefix for chunk files |
 | `AWS_REGION` | | `eu-north-1` | Region for the S3 client |
 | `INDEX_ON_STARTUP` | | `false` | Build the vector index from storage in a background thread at startup |
+| `ROUTER_PROMPT_VERSION` | | `v3` | Router prompt (`v1`, `v2`, `v3`) |
+| `ROUTER_TEMPERATURE` | | `0.0` | Router temperature (0 gives deterministic routing) |
+| `LATEST_FILING_FISCAL_YEAR` | | `2025` | Most recent annual report in the index; later fiscal years route to news |
+| `RETRIEVAL_MODE` | | `hybrid` | `hybrid` (vector + BM25, fused with RRF) or `vector` |
+| `HYBRID_POOL` | | `20` | Candidates taken from each method before fusion |
+| `RRF_K` | | `60` | Reciprocal Rank Fusion damping constant |
 
 AWS credentials are never configured in the app: locally they come from your CLI profile, and on ECS from the task role.
 
@@ -403,7 +427,7 @@ LLM-based evaluation does **not** run in CI: real LLM calls are slow, rate-limit
 
 ## Testing
 
-- **21 tests**: API endpoints, chunker behaviour, HTML parsing, the SEC client (HTTP mocked), the S3 chunk store, the indexer, and the evaluation logic.
+- **23 tests**: API endpoints, chunker behaviour, HTML parsing, the SEC client (HTTP mocked), the S3 chunk store, the indexer, and the evaluation logic.
 - **S3 is mocked with moto**: a shared fixture in `tests/conftest.py` sets fake credentials, so tests can never reach real AWS, and CI runs with no AWS credentials at all.
 - **The indexer test** uses a moto bucket, a fake embedder (no model download) and a throwaway ChromaDB in `tmp_path`. It checks both the returned count and what was actually stored, including de-duplication across files.
 - **Evaluation tests** cover the pure functions behind the scores: first-hit rank (hit@k, MRR), abstention detection (including curly apostrophes) and the order in which failures are blamed (routing before retrieval before generation).
@@ -418,6 +442,9 @@ LLM-based evaluation does **not** run in CI: real LLM calls are slow, rate-limit
 
 Problems hit during the build, and what fixed them:
 
+- **Failures were being scored as answers.** On a rate limit, the router fell back to `general`, so a crash was recorded as a routing decision, and LangGraph silently dropped every node's `error` because `AgentState` didn't declare it. Now any error marks a question as failed (retried, never scored), incomplete runs are refused, and a test protects the state field.
+- **Measured noise before claiming gains.** The same router prompt scored 57-67% across runs at temperature 0.1, so improvements had to clear that range; temperature 0 then made routing identical across repeats.
+- **CI caught an undeclared dependency.** `rank-bm25` was installed by hand locally but missing from `requirements.txt`; without the failing CI run, the next image would have crashed on import.
 - **A library metric didn't measure what its name said.** RAGAS's `FactualCorrectness(mode="recall")` scored a half-correct answer 0.0. Known-answer tests passed and the judge's per-claim verdicts were correct, so the cause was in the formula: its source computes `tp / (tp + fn)` with `tp` counting the answer's claims supported by a deliberately short reference. Replaced with a reference-coverage metric built from the verdict step, and validated it with a realistic half-correct case.
 - **RAGAS needed a newer `instructor` than pip chose.** Its dependency range allowed `instructor` 1.3.2, which lacks `Provider.GENAI`, so every judge failed to initialise. Pinned `instructor==1.12.0`, the newest version compatible with the existing `openai` 1.x, in an isolated evaluation environment.
 - **GitHub's OIDC token was rejected by AWS.** CloudTrail showed the token's subject in an ID-based format, `repo:owner@<owner-id>/repo@<repo-id>:ref:refs/heads/main`, while the trust policy expected names only. The trust policy now matches the ID-based subject, which is also safer: numeric IDs are never reused, so a re-created repository with the same name could not assume the role.
@@ -436,9 +463,10 @@ Problems hit during the build, and what fixed them:
 
 ## Known limitations / roadmap
 
-- Routing accuracy is 57%: topic-like questions (lawsuits, tariffs, AI) are sent to `news` although the 10-K answers them
-- Retrieval misses questions whose key phrase is rare but whose wording is common (keyword/hybrid search would help), and chunks that span two topics
+- Routing: one answerable question still misroutes (a government tariff action, not explicitly about the company); unanswerable forecasts go to `news`
+- Retrieval still misses answers in chunks that span two topics (section-aware chunking would help); `date_from` filters after the query, so it can return fewer than `top_k` results
 - Reference coverage is judged strictly and is a lower bound; the golden set should list explicit key facts
+- The generator answers only from documents, so definition questions abstain; its "highlight inconsistencies" prompt sometimes reports conflicts that do not exist
 - NewsAPI's free tier truncates articles to about 200 characters; some news chunks are off-topic or non-English
 - `/metrics` is publicly reachable when deployed; it should be restricted to internal access
 - Terraform state is local (gitignored and backed up by hand); an S3 backend with locking is the next step
@@ -453,7 +481,7 @@ Problems hit during the build, and what fixed them:
 - Retrieval ignores chat history (follow-ups need query rewriting before retrieval)
 - No company filter at query time (needed before ingesting multiple companies)
 - 3 LLM calls per question dominate latency; a smaller, faster model for routing and reranking is a measurable next step
-- Planned: experiment tracking (MLflow), a traditional ML model, Kubernetes, Helm, Argo CD
+- Planned: a traditional ML model, Kubernetes, Helm, Argo CD
 
 ---
 
@@ -463,7 +491,7 @@ Problems hit during the build, and what fixed them:
 financial-doc-intelligence/
 ├── .github/workflows/ci.yml   # lint → test → build → push-image (main only, OIDC)
 ├── Dockerfile                 # python:3.13-slim, CPU torch, baked model, src/ + pipeline/
-├── docker-compose.yml         # api, chromadb, prometheus, grafana
+├── docker-compose.yml         # api, chromadb, prometheus, grafana, mlflow
 ├── Makefile                   # run, test, docker-up/down, eval, eval-run, eval-grade
 ├── pytest.ini
 ├── requirements.txt           # runtime dependencies
@@ -493,4 +521,4 @@ financial-doc-intelligence/
 
 ## Tech stack
 
-Python 3.13 · FastAPI · Pydantic · LangGraph · ChromaDB · sentence-transformers (all-MiniLM-L6-v2) · Groq (openai/gpt-oss-120b) · RAGAS · BeautifulSoup4 · httpx · boto3 · pytest · moto · ruff · Docker · Docker Compose · GitHub Actions (OIDC) · Terraform · Prometheus · Grafana · AWS (S3, ECR, ECS Fargate, IAM, Parameter Store, CloudWatch)
+Python 3.13 · FastAPI · Pydantic · LangGraph · ChromaDB · sentence-transformers (all-MiniLM-L6-v2) · Groq (openai/gpt-oss-120b) · RAGAS · MLflow · rank-bm25 · BeautifulSoup4 · httpx · boto3 · pytest · moto · ruff · Docker · Docker Compose · GitHub Actions (OIDC) · Terraform · Prometheus · Grafana · AWS (S3, ECR, ECS Fargate, IAM, Parameter Store, CloudWatch)

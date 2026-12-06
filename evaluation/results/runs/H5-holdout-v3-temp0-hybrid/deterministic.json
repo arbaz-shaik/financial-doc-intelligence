@@ -1,0 +1,44 @@
+{
+  "n": 10,
+  "metrics": {
+    "routing_accuracy": 0.9,
+    "e2e_hit_at_5": 0.8571428571428571,
+    "abstention_rate_unanswerable": 1.0,
+    "false_abstention_rate": 0.3333333333333333,
+    "latency_median_s": 3.54,
+    "latency_p95_s": 14.07
+  },
+  "routing_by_type": {
+    "sec": [
+      5,
+      5
+    ],
+    "news": [
+      2,
+      2
+    ],
+    "general": [
+      2,
+      2
+    ],
+    "unanswerable": [
+      0,
+      1
+    ]
+  },
+  "misroutes": [
+    {
+      "id": "h10",
+      "expected": "sec",
+      "actual": "news"
+    }
+  ],
+  "e2e_misses": [
+    "h04"
+  ],
+  "false_abstentions": [
+    "h04",
+    "h08",
+    "h09"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "n": 7,
+  "retrieval_mode": "hybrid",
+  "metrics": {
+    "retrieval_hit_at_1": 0.42857142857142855,
+    "retrieval_hit_at_3": 0.8571428571428571,
+    "retrieval_hit_at_5": 0.8571428571428571,
+    "retrieval_hit_at_10": 1.0,
+    "retrieval_mrr_at_10": 0.611111111111111
+  },
+  "misses_top5": [
+    {
+      "id": "h04",
+      "rank": 9
+    }
+  ]
+}
